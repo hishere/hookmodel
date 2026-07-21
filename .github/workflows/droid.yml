@@ -24,14 +24,13 @@ jobs:
       - run: ./gradlew build
       - name: build apk
         run: ./gradlew assembleRelease
-      - name: hub
-        uses: underwindfall/create-release-with-debugapk@v2.0.0
-        env:
-          GITHUB_TOKEN: ${{secrets.TOKEN}}
-          APP_FOLDER: app
-          RELEASE_TITLE: new build
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{github.ref}}
-          asset_path: app/build/outputs/apk/debug/app-debug.apk
-          asset_name: debug.apk
-          asset_content_type: application/zip
+          tag_name: ${{ github.ref }}
+          name: new build
+          files: app/build/outputs/apk/debug/app-debug.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.TOKEN }}
+    
+    
