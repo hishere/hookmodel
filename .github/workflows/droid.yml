@@ -24,13 +24,11 @@ jobs:
       - run: ./gradlew build
       - name: build apk
         run: ./gradlew assembleRelease
-      - name: Create Release
-        uses: softprops/action-gh-release@v2
+      - name: hub
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref }}
           name: new build
           files: app/build/outputs/apk/debug/app-debug.apk
         env:
           GITHUB_TOKEN: ${{ secrets.TOKEN }}
-    
-    
