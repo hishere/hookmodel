@@ -35,15 +35,15 @@ public class MainHookKuKu implements IXposedHookLoadPackage {
                 for (Object arg : param.args) {
                     if (arg instanceof Intent) {
                         Intent intent = (Intent) arg;
-                        String url = intent.getData();
+                        String url = intent.getDataString();
 
-                        if (url != null && url.toString().contains("https://")) {
+                        if (url != null && url.contains("https://")) {
 
                             // 切换到主线程弹 Toast
                             new Handler(Looper.getMainLooper()).post(() ->
                                 Toast.makeText(
                                     ((Activity) param.thisObject).getApplicationContext(),
-                                    "Hook URL:\n" + url.toString(),
+                                    "Hook URL:\n" + url,
                                     Toast.LENGTH_LONG
                                 ).show()
                             );
