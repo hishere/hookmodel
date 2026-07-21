@@ -14,7 +14,7 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage;
 
 public class MainHookKuKu implements IXposedHookLoadPackage {
 
-    private static final String TARGET_PACKAGE = "com.gxcw.xincheng.kkrj";
+    private static final String TARGET_PACKAGE = "com.gxcw.xincheng.kkrj.jrkk";
     private static final String TARGET_ACTIVITY =
             "com.gxcw.xincheng.kkrj.jrkk.activity.SplashActivity";
 
